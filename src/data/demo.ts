@@ -2,7 +2,7 @@ import type { Workspace } from "../types";
 
 export const DEMO_WORKSPACE: Workspace = {
   workspaceName: "Launch Studio Command Centre",
-  subtitle: "Public demo workspace — ten live projects across product, growth, and operations.",
+  subtitle: "Public demo workspace: ten live projects across product, growth, and operations.",
   updatedAt: "2026-12-27T00:00:00.000Z",
   areas: [
     { name: "Product & Builds", color: "#22D3EE" },

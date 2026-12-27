@@ -319,6 +319,19 @@ export default function App() {
           {prefs.view === "calendar" ? <CalendarView items={filtered} onOpen={setInspectorId} /> : null}
           {prefs.view === "table" ? <TableView items={filtered} onOpen={setInspectorId} onChange={updateItem} /> : null}
         </main>
+
+        <footer className="flex flex-col items-center justify-between gap-2 border-t border-[var(--border)] px-1 pb-2 pt-4 text-xs text-[var(--muted)] sm:flex-row" data-testid="site-footer">
+          <span>Command Centre. Runs offline, your data stays on your device.</span>
+          <a
+            href="https://jetblok.com.au"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text)]"
+          >
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            Built by <span className="font-semibold text-[var(--text)]">JetBlok Studio</span>
+          </a>
+        </footer>
       </div>
 
       <input

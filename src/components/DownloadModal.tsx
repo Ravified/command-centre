@@ -53,6 +53,16 @@ export function DownloadModal({ onClose, onClean, onWorkspace }: DownloadModalPr
             <Download size={18} />
           </button>
         </div>
+        <p className="mt-5 border-t border-[var(--border)] pt-4 text-center text-xs text-[var(--muted)]">
+          <a
+            href="https://jetblok.com.au"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[var(--text)]"
+          >
+            Built by <span className="font-semibold text-[var(--text)]">JetBlok Studio</span>
+          </a>
+        </p>
       </div>
     </div>
   );
