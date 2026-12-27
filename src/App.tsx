@@ -134,7 +134,7 @@ export default function App() {
   };
 
   const addItem = (lane: Lane = "now") => {
-    const area = workspace.areas[0]?.name ?? "Product & Builds";
+    const area = workspace.areas[0]?.name ?? "Product and Builds";
     const item = emptyItem(area, lane);
     setWorkspace((current) => ({ ...current, items: [item, ...current.items] }));
     setInspectorId(item.id);
@@ -177,8 +177,8 @@ export default function App() {
       <AmbientBackground accent={ACCENT_HEX[prefs.accent]} />
       <div className="grain" />
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-4 py-4 md:px-6">
-        <header className="glass mb-4 rounded-3xl p-4">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <header className="glass mb-3 rounded-3xl p-3 md:mb-4 md:p-4">
+          <div className="flex flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-4">
             <div className="flex items-center gap-3">
               <div className="grid h-11 w-11 place-items-center rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--accent)_16%,transparent)]">
                 <Command size={18} />
@@ -187,26 +187,34 @@ export default function App() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Executive tracker</p>
                 <h1 className="font-display whitespace-nowrap text-xl">Command Centre</h1>
               </div>
+              <button
+                type="button"
+                className="ml-auto rounded-xl border border-[var(--border)] p-2"
+                aria-label="Toggle theme"
+                onClick={() => setPrefs((current) => ({ ...current, theme: (current.theme === "dark" ? "light" : "dark") as ThemeMode }))}
+              >
+                {prefs.theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => setWorkspace(structuredClone(DEMO_WORKSPACE))}>
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center xl:ml-auto xl:gap-1.5">
+              <button type="button" className="whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5" onClick={() => setWorkspace(structuredClone(DEMO_WORKSPACE))}>
                 <span className="inline-flex items-center gap-2"><RotateCcw size={14} /> Reset Demo</span>
               </button>
-              <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => setWorkspace(blankWorkspace())}>
+              <button type="button" className="whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5" onClick={() => setWorkspace(blankWorkspace())}>
                 Start Blank
               </button>
-              <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => downloadJson(workspace)}>
+              <button type="button" className="whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5" onClick={() => downloadJson(workspace)}>
                 <span className="inline-flex items-center gap-2"><Save size={14} /> Export JSON</span>
               </button>
-              <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => fileInput.current?.click()}>
+              <button type="button" className="whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5" onClick={() => fileInput.current?.click()}>
                 <span className="inline-flex items-center gap-2"><Upload size={14} /> Import JSON</span>
               </button>
               {canUseFileSystemAccess() ? (
                 <>
-                  <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => void saveWorkspaceToFile(workspace).then((message) => setToast({ message }))}>
+                  <button type="button" className="hidden whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5 sm:block" onClick={() => void saveWorkspaceToFile(workspace).then((message) => setToast({ message }))}>
                     Save to File
                   </button>
-                  <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => void importWorkspace()}>
+                  <button type="button" className="hidden whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5 sm:block" onClick={() => void importWorkspace()}>
                     <span className="inline-flex items-center gap-2"><FolderOpen size={14} /> Open File</span>
                   </button>
                 </>
@@ -214,23 +222,15 @@ export default function App() {
               <button
                 type="button"
                 data-testid="download-desktop"
-                className="rounded-xl bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--accent-ink)]"
+                className="col-span-2 whitespace-nowrap rounded-xl bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--accent-ink)] sm:col-span-1 xl:px-2.5"
                 onClick={() => setDownloadOpen(true)}
               >
                 <span className="inline-flex items-center gap-2"><Download size={14} /> Download Desktop App (.html)</span>
               </button>
-              <button
-                type="button"
-                className="rounded-xl border border-[var(--border)] p-2"
-                aria-label="Toggle theme"
-                onClick={() => setPrefs((current) => ({ ...current, theme: (current.theme === "dark" ? "light" : "dark") as ThemeMode }))}
-              >
-                {prefs.theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="mt-3 flex flex-col gap-2 md:mt-4 md:gap-3 xl:flex-row xl:items-center">
             <div className="seg glass flex-1">
               <div className="seg-indicator" style={{ transform: `translateX(${viewIndex * 100}%)` }} />
               {VIEW_META.map((view) => (
@@ -238,19 +238,20 @@ export default function App() {
                   key={view.id}
                   type="button"
                   data-testid={`view-${view.id}`}
-                  className="relative z-10 rounded-xl px-2 py-2 text-sm"
+                  className="relative z-10 whitespace-nowrap rounded-xl px-1 py-2 text-xs max-[380px]:text-[11px] sm:px-2 sm:text-sm"
                   onClick={() => setPrefs((current) => ({ ...current, view: view.id as ViewId }))}
                 >
-                  {view.label}
+                  <span className="md:hidden">{view.id === "deck" ? "Deck" : view.label}</span>
+                  <span className="hidden md:inline">{view.label}</span>
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
               {ACCENTS.map((accent) => (
                 <button
                   key={accent.id}
                   type="button"
-                  className={`rounded-full border px-3 py-1 text-xs ${prefs.accent === accent.id ? "border-[var(--accent)]" : "border-[var(--border)]"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[11px] md:px-3 md:text-xs ${prefs.accent === accent.id ? "border-[var(--accent)]" : "border-[var(--border)]"}`}
                   onClick={() => setPrefs((current) => ({ ...current, accent: accent.id }))}
                 >
                   {accent.label}
@@ -260,8 +261,8 @@ export default function App() {
           </div>
         </header>
 
-        <div className="glass mb-4 flex flex-col gap-3 rounded-2xl p-3 md:flex-row md:items-center">
-          <label className="flex flex-1 items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2">
+        <div className="glass mb-3 grid grid-cols-2 gap-2 rounded-2xl p-2.5 md:mb-4 md:p-3 lg:flex lg:flex-row lg:items-center lg:gap-3">
+          <label className="col-span-2 flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2">
             <Search size={16} className="text-[var(--muted)]" />
             <input
               className="w-full bg-transparent outline-none"
@@ -270,7 +271,7 @@ export default function App() {
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
-          <select className="rounded-xl border border-[var(--border)] bg-transparent px-3 py-2" value={areaFilter} onChange={(event) => setAreaFilter(event.target.value)}>
+          <select className="min-w-0 rounded-xl border border-[var(--border)] bg-transparent px-2 py-2 text-sm md:px-3" value={areaFilter} onChange={(event) => setAreaFilter(event.target.value)}>
             <option value="all">All areas ({workspace.items.length})</option>
             {workspace.areas.map((area) => (
               <option key={area.name} value={area.name}>
@@ -278,23 +279,23 @@ export default function App() {
               </option>
             ))}
           </select>
-          <select className="rounded-xl border border-[var(--border)] bg-transparent px-3 py-2" value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value as PriorityFilter)}>
+          <select className="min-w-0 rounded-xl border border-[var(--border)] bg-transparent px-2 py-2 text-sm md:px-3" value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value as PriorityFilter)}>
             <option value="all">All priorities</option>
             <option value="urgent">Urgent ({workspace.items.filter((item) => item.priority === "urgent").length})</option>
             <option value="high">High ({workspace.items.filter((item) => item.priority === "high").length})</option>
             <option value="normal">Normal ({workspace.items.filter((item) => item.priority === "normal").length})</option>
           </select>
-          <select className="rounded-xl border border-[var(--border)] bg-transparent px-3 py-2" value={laneFilter} onChange={(event) => setLaneFilter(event.target.value as LaneFilter)}>
+          <select className="min-w-0 rounded-xl border border-[var(--border)] bg-transparent px-2 py-2 text-sm md:px-3" value={laneFilter} onChange={(event) => setLaneFilter(event.target.value as LaneFilter)}>
             <option value="all">All lanes</option>
             <option value="now">Now ({workspace.items.filter((item) => item.lane === "now").length})</option>
             <option value="waiting">Waiting ({workspace.items.filter((item) => item.lane === "waiting").length})</option>
             <option value="next">Up Next ({workspace.items.filter((item) => item.lane === "next").length})</option>
             <option value="done">Done ({workspace.items.filter((item) => item.lane === "done").length})</option>
           </select>
-          <button type="button" className="rounded-xl border border-[var(--border)] px-3 py-2 text-sm" onClick={() => setAreasOpen(true)}>
+          <button type="button" className="whitespace-nowrap rounded-xl border border-[var(--border)] px-3 py-2 text-sm xl:px-2.5" onClick={() => setAreasOpen(true)}>
             Areas
           </button>
-          <button type="button" data-testid="add-task" className="rounded-xl bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--accent-ink)]" onClick={() => addItem("now")}>
+          <button type="button" data-testid="add-task" className="whitespace-nowrap rounded-xl bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--accent-ink)]" onClick={() => addItem("now")}>
             <span className="inline-flex items-center gap-2"><Plus size={14} /> New task</span>
           </button>
         </div>

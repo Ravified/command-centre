@@ -5,15 +5,15 @@ export const DEMO_WORKSPACE: Workspace = {
   subtitle: "Public demo workspace: ten live projects across product, growth, and operations.",
   updatedAt: "2026-12-27T00:00:00.000Z",
   areas: [
-    { name: "Product & Builds", color: "#22D3EE" },
-    { name: "Growth & Marketing", color: "#F5B942" },
+    { name: "Product and Builds", color: "#22D3EE" },
+    { name: "Growth and Marketing", color: "#F5B942" },
     { name: "Operations", color: "#A78BFA" },
   ],
   items: [
     {
       id: "ls-onboarding-v2",
       title: "Ship onboarding checklist v2",
-      area: "Product & Builds",
+      area: "Product and Builds",
       lane: "now",
       priority: "urgent",
       due: "Tomorrow",
@@ -27,7 +27,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-pricing-redesign",
       title: "Redesign the public pricing page",
-      area: "Product & Builds",
+      area: "Product and Builds",
       lane: "now",
       priority: "high",
       due: "30 Dec",
@@ -39,7 +39,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-rate-limit",
       title: "API rate-limit telemetry dashboard",
-      area: "Product & Builds",
+      area: "Product and Builds",
       lane: "waiting",
       priority: "high",
       due: "Waiting on infra",
@@ -51,7 +51,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-mobile-nav",
       title: "Polish mobile navigation",
-      area: "Product & Builds",
+      area: "Product and Builds",
       lane: "next",
       priority: "normal",
       due: "8 Jan",
@@ -63,7 +63,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-waitlist",
       title: "Launch the winter waitlist campaign",
-      area: "Growth & Marketing",
+      area: "Growth and Marketing",
       lane: "now",
       priority: "urgent",
       due: "29 Dec",
@@ -77,7 +77,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-newsletter",
       title: "Partner newsletter for Q1",
-      area: "Growth & Marketing",
+      area: "Growth and Marketing",
       lane: "next",
       priority: "high",
       due: "12 Jan",
@@ -89,7 +89,7 @@ export const DEMO_WORKSPACE: Workspace = {
     {
       id: "ls-seo-cluster",
       title: "Publish the SEO content cluster",
-      area: "Growth & Marketing",
+      area: "Growth and Marketing",
       lane: "waiting",
       priority: "normal",
       due: "Overdue 26 Dec",
@@ -143,8 +143,8 @@ export function blankWorkspace(): Workspace {
     subtitle: "A blank workspace. Add areas and tasks, then export when you are ready.",
     updatedAt: new Date().toISOString(),
     areas: [
-      { name: "Product & Builds", color: "#22D3EE" },
-      { name: "Growth & Marketing", color: "#F5B942" },
+      { name: "Product and Builds", color: "#22D3EE" },
+      { name: "Growth and Marketing", color: "#F5B942" },
       { name: "Operations", color: "#A78BFA" },
     ],
     items: [],
